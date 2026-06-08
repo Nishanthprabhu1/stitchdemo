@@ -1,0 +1,1365 @@
+<!-- Features - Live Dish - AI (Updated) -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Features | Live Dish - AI</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary-fixed": "#ffdea5",
+                "primary-container": "#da3609",
+                "inverse-on-surface": "#f3f1e9",
+                "surface-tint": "#b52700",
+                "background": "#fcf9f1",
+                "outline-variant": "#e5beb5",
+                "on-error": "#ffffff",
+                "secondary-container": "#fc708a",
+                "surface-container-high": "#eae8e0",
+                "on-surface-variant": "#5c4039",
+                "surface-variant": "#e4e2db",
+                "primary": "#b02600",
+                "surface-bright": "#fcf9f1",
+                "on-background": "#1b1c17",
+                "on-secondary-container": "#700026",
+                "secondary-fixed": "#ffd9dd",
+                "primary-fixed-dim": "#ffb4a2",
+                "on-tertiary-container": "#fffbff",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed-dim": "#fbbc2b",
+                "on-secondary-fixed": "#400012",
+                "on-surface": "#1b1c17",
+                "on-tertiary-fixed": "#261900",
+                "surface-container": "#f0eee6",
+                "on-secondary": "#ffffff",
+                "tertiary": "#785600",
+                "on-secondary-fixed-variant": "#891736",
+                "primary-fixed": "#ffdad2",
+                "on-primary-fixed-variant": "#8a1c00",
+                "surface-container-lowest": "#ffffff",
+                "inverse-primary": "#ffb4a2",
+                "tertiary-container": "#976d00",
+                "error": "#ba1a1a",
+                "on-error-container": "#93000a",
+                "secondary-fixed-dim": "#ffb2bc",
+                "inverse-surface": "#30312c",
+                "secondary": "#aa314d",
+                "surface-dim": "#dcdad2",
+                "on-primary": "#ffffff",
+                "surface-container-low": "#f6f4eb",
+                "on-primary-fixed": "#3d0700",
+                "error-container": "#ffdad6",
+                "on-primary-container": "#fffbff",
+                "outline": "#906f68",
+                "surface-container-highest": "#e4e2db",
+                "on-tertiary-fixed-variant": "#5d4200",
+                "surface": "#fcf9f1"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-desktop": "64px",
+                "unit": "8px",
+                "gutter": "24px",
+                "margin-mobile": "20px",
+                "max-width": "1440px",
+                "container-max": "1280px"
+            },
+            "fontFamily": {
+                "body-lg": ["Sora"],
+                "label-sm": ["Sora"],
+                "body-md": ["Sora"],
+                "headline-md": ["Sora"],
+                "display-xl": ["Sora"],
+                "headline-lg-mobile": ["Sora"],
+                "headline-lg": ["Sora"]
+            },
+            "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "160%", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "100%", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "160%", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "130%", "fontWeight": "600"}],
+                "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "120%", "fontWeight": "700"}],
+                "headline-lg": ["48px", {"lineHeight": "120%", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .mesh-accent {
+            background: radial-gradient(circle at top right, rgba(239, 177, 29, 0.1), transparent 70%);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 30px 0 rgba(228, 61, 18, 0.15);
+        }
+        .light-leak::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(176, 38, 0, 0.2), transparent);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-surface-variant/30">
+<nav class="flex justify-between items-center w-full px-8 py-4 max-w-container-max mx-auto">
+<div class="text-headline-md font-bold text-primary tracking-tight">Live Dish - AI</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">How it Works</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-bold" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">About</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-bold hover:bg-primary-container transition-all active:scale-95 shadow-lg shadow-primary/20">
+            Book a Demo
+        </button>
+</nav>
+</header>
+<main class="relative">
+<!-- Background Decorative Elements -->
+<div class="absolute top-0 right-0 -z-10 w-full h-screen opacity-30 pointer-events-none">
+<div class="absolute top-20 right-20 w-[600px] h-[600px] bg-tertiary-fixed blur-[160px] rounded-full"></div>
+<div class="absolute top-80 left-40 w-[400px] h-[400px] bg-primary-fixed blur-[140px] rounded-full"></div>
+</div>
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-6 py-24">
+<div class="flex flex-col items-center text-center space-y-6">
+<span class="text-label-sm font-bold text-tertiary tracking-[0.2em] uppercase">Technological Epicurean</span>
+<h1 class="text-display-lg md:text-headline-lg font-display-xl text-on-surface max-w-4xl">Elevate the Gastronomic Journey with <span class="text-primary">Intelligence</span></h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Discover how Live Dish - AI transforms standard menus into interactive, personalized, and data-driven AR experiences.</p>
+</div>
+</section>
+<!-- Main Features Bento Grid -->
+<section class="max-w-container-max mx-auto px-6 pb-24">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Feature 1: Real-Time Analytics (Large Card) -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl glass-card mesh-accent p-10 glow-hover transition-all duration-500">
+<div class="relative z-10 flex flex-col h-full justify-between gap-12">
+<div>
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-primary text-[32px]">insights</span>
+</div>
+<h2 class="text-headline-lg font-bold text-on-surface mb-4">Real-Time Analytics</h2>
+<p class="text-body-lg text-on-surface-variant max-w-md">Understand exactly what your guests are looking at most. Gain heatmaps of menu engagement to optimize your offerings and pricing dynamically.</p>
+</div>
+<div class="flex gap-4 mt-auto">
+<div class="glass-card rounded-lg px-4 py-2 flex items-center gap-2 border-primary/10">
+<span class="material-symbols-outlined text-tertiary">trending_up</span>
+<span class="text-label-sm">+24% Engagement</span>
+</div>
+<div class="glass-card rounded-lg px-4 py-2 flex items-center gap-2 border-primary/10">
+<span class="material-symbols-outlined text-primary">visibility</span>
+<span class="text-label-sm">Live Eye-Tracking</span>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-1/2 h-full -z-0 opacity-90 transition-transform duration-700 group-hover:scale-105 pointer-events-none">
+<img alt="Analytics Dashboard" class="w-full h-full object-cover rounded-l-3xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-KGSbw7q-0hOyCvIna-JPE6JjyB1b5txym3Lid3FxrVvTATmqPtJk08I8YQVSo9KcGf4-6GxDisPGPpsyrSTa2qq0Axu3VIufdFrkikjufJXdGJVf3ztW2wpAmaBX0ZUHt3zb1YfvgmfAVv8kq7fAqcPzPeS8nPLcWYkyn5BpuFWyy4zjK7aPfv9-sde1bPcgdwpXgaWEuRhnnbX6yEalQaFhzgGr2JyUtT0dsc9Q2NPhhuICvO415n-AK8HAIOVv2vItTAyjOGPE"/>
+</div>
+</div>
+<!-- Feature 2: Health-First (Tall Card) -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl glass-card mesh-accent p-10 glow-hover transition-all duration-500">
+<div class="relative z-10 flex flex-col h-full gap-6">
+<div class="w-14 h-14 rounded-xl bg-tertiary/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-tertiary text-[32px]">health_and_safety</span>
+</div>
+<h2 class="text-headline-md font-bold text-on-surface mb-2">Health-First</h2>
+<p class="text-body-md text-on-surface-variant">AR overlays for allergens, calories, and keto/vegan tags. Let your guests dine with complete confidence and safety.</p>
+<div class="mt-4 space-y-3">
+<div class="flex items-center gap-3 glass-card p-4 rounded-lg border-l-4 border-tertiary">
+<span class="material-symbols-outlined text-tertiary">eco</span>
+<span class="font-bold text-on-surface">Keto &amp; Vegan Tags</span>
+</div>
+<div class="flex items-center gap-3 glass-card p-4 rounded-lg border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary">warning</span>
+<span class="font-bold text-on-surface">Allergen Detection</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 w-full h-48 -z-0 opacity-40 mix-blend-multiply">
+<img alt="Healthy Food AR" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4f4wdDhh1IQU9YvV_d1pClSM2-LuPY7AKgPTrrnXic8QMJkA_t0Yv6piPic2FDz50gbvXhyAxLqqIn4jb8Dz8TLoJNVgRfG7M9uVN9zok4zsWvTZ9VM4TRbUONrh3RGEprtQLF-m3XrnYLFMjTg2u7Ol2DFKt54Kychz1zevqcshRLCsoatyvrTpdf9vVsnDVzcJNfLrUeAUs-O5cktLekbrmZctyfv_Mmv-dHbmevKawktAVWCxEoPWnumy8m4wEe_zgLCecaLnY"/>
+</div>
+</div>
+<!-- Feature 3: Multi-Language Magic (Wide Card) -->
+<div class="md:col-span-12 group relative overflow-hidden rounded-xl glass-card mesh-accent p-10 glow-hover transition-all duration-500 flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/2 relative z-10">
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-primary text-[32px]">translate</span>
+</div>
+<h2 class="text-headline-lg font-bold text-on-surface mb-4">Multi-Language Magic</h2>
+<p class="text-body-lg text-on-surface-variant mb-8">Instantly auto-translate your menu for international tourists. Breaking language barriers has never tasted so good.</p>
+<div class="flex flex-wrap gap-3">
+<span class="px-5 py-2 rounded-full bg-primary/5 text-primary text-label-sm border border-primary/20 font-bold">日本語</span>
+<span class="px-5 py-2 rounded-full bg-primary/5 text-primary text-label-sm border border-primary/20 font-bold">Français</span>
+<span class="px-5 py-2 rounded-full bg-primary/5 text-primary text-label-sm border border-primary/20 font-bold">Español</span>
+<span class="px-5 py-2 rounded-full bg-primary/5 text-primary text-label-sm border border-primary/20 font-bold">Deutsch</span>
+<span class="px-5 py-2 rounded-full bg-primary/5 text-primary text-label-sm border border-primary/20 font-bold">中文</span>
+</div>
+</div>
+<div class="md:w-1/2 relative min-h-[350px] w-full flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/5 rounded-2xl overflow-hidden">
+<img alt="Translation AR" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeRF_5rTZjCOgtW1LeMl64C2NKv3M_98B8BS8vRAKBfP0l9J9WPyv8wvn-TGMpimjHB0el4STa05wk2TTwe8xgeUGx3ltv-VdtkzcRTVjPuZTCZJTZ4BDp8et3GTUpeqHAbOziF8Ypzj7o8qy2E50X1YPNgX1lBRbBof2F0Qnv8JxhHivXdd1LmL36osi-nB9F514klJvRkV9ukLlHcF46H9icobrRTJSoDo-KE7Jiq4Lpq5iGX-u1lgaekULWauRx8P9P90GitQvY"/>
+</div>
+<div class="relative glass-card px-8 py-6 rounded-2xl shadow-2xl animate-pulse flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-3xl">language</span>
+<span class="text-headline-md font-bold text-on-surface">Translating...</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-container-max mx-auto px-6 py-24">
+<div class="bg-inverse-surface rounded-[40px] p-16 text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/30 via-transparent to-transparent"></div>
+<div class="relative z-10">
+<h2 class="text-display-lg font-display-xl text-white mb-6">Ready to Future-Proof Your Restaurant?</h2>
+<p class="text-body-lg text-white/80 max-w-2xl mx-auto mb-12">Join the world's leading culinary innovators and start your AR journey today.</p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center">
+<button class="bg-primary text-white px-10 py-5 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-xl shadow-primary/40">
+                        Book a Demo
+                    </button>
+<button class="border-2 border-white/30 text-white backdrop-blur-md px-10 py-5 rounded-full font-bold text-lg hover:bg-white/10 transition-all">
+                        View Pricing
+                    </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container w-full py-20 border-t border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-container-max mx-auto px-6">
+<div class="space-y-6">
+<div class="text-headline-md font-bold text-primary">Live Dish - AI</div>
+<p class="text-label-sm text-on-surface-variant leading-relaxed">© 2024 Live Dish - AI. <br/>Technological Epicurean Experiences.</p>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-primary font-bold text-label-sm tracking-widest uppercase">Product</span>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all" href="#">Integrations</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all" href="#">AR Viewer</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-primary font-bold text-label-sm tracking-widest uppercase">Legal</span>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all" href="#">Cookie Policy</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-primary font-bold text-label-sm tracking-widest uppercase">Support</span>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all" href="#">Contact</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all" href="#">Help Center</a>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl mt-4 font-bold hover:bg-primary-container transition-all">Book a Demo</button>
+</div>
+</div>
+</footer>
+<script>
+    // Micro-interactions for glass cards
+    document.querySelectorAll('.glass-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+</script>
+</body></html>
+
+<!-- How it Works - Live Dish - AI (Updated) -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>How it Works | Live Dish - AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdea5",
+                        "primary-container": "#da3609",
+                        "inverse-on-surface": "#f3f1e9",
+                        "surface-tint": "#b52700",
+                        "background": "#fcf9f1",
+                        "outline-variant": "#e5beb5",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#fc708a",
+                        "surface-container-high": "#eae8e0",
+                        "on-surface-variant": "#5c4039",
+                        "surface-variant": "#e4e2db",
+                        "primary": "#b02600",
+                        "surface-bright": "#fcf9f1",
+                        "on-background": "#1b1c17",
+                        "on-secondary-container": "#700026",
+                        "secondary-fixed": "#ffd9dd",
+                        "primary-fixed-dim": "#ffb4a2",
+                        "on-tertiary-container": "#fffbff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#fbbc2b",
+                        "on-secondary-fixed": "#400012",
+                        "on-surface": "#1b1c17",
+                        "on-tertiary-fixed": "#261900",
+                        "surface-container": "#f0eee6",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#785600",
+                        "on-secondary-fixed-variant": "#891736",
+                        "primary-fixed": "#ffdad2",
+                        "on-primary-fixed-variant": "#8a1c00",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#ffb4a2",
+                        "tertiary-container": "#976d00",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb2bc",
+                        "inverse-surface": "#30312c",
+                        "secondary": "#aa314d",
+                        "surface-dim": "#dcdad2",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f6f4eb",
+                        "on-primary-fixed": "#3d0700",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#fffbff",
+                        "outline": "#906f68",
+                        "surface-container-highest": "#e4e2db",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "surface": "#fcf9f1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "max-width": "1440px",
+                        "xl": "64px",
+                        "lg": "40px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "body-md": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "display-xl": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "160%", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "100%", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "160%", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "130%", "fontWeight": "600" }],
+                        "display-xl": ["120px", { "lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "120%", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "120%", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(252, 249, 241, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(144, 111, 104, 0.1);
+        }
+        .mesh-gradient-accent {
+            background: radial-gradient(at top right, rgba(239, 177, 29, 0.15), transparent 70%);
+        }
+        .glow-saffron {
+            box-shadow: 0 0 20px 0 rgba(228, 61, 18, 0.2);
+        }
+        .glow-amber {
+            box-shadow: 0 0 20px 0 rgba(239, 177, 29, 0.2);
+        }
+        .step-number {
+            -webkit-text-stroke: 1px #b02600;
+            color: transparent;
+        }
+        .light-leak-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(144, 111, 104, 0.3), transparent);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-surface/10 backdrop-blur-md border-b border-outline-variant/20 shadow-sm backdrop-saturate-150">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-max-width mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-primary tracking-tight">Live Dish - AI</div>
+<div class="hidden md:flex gap-md items-center">
+<a class="text-primary border-b-2 border-primary pb-1 font-body-md" href="#">How it Works</a>
+<a class="text-on-surface hover:text-primary transition-colors font-body-md" href="#">Features</a>
+<a class="text-on-surface hover:text-primary transition-colors font-body-md" href="#">Pricing</a>
+<a class="text-on-surface hover:text-primary transition-colors font-body-md" href="#">About</a>
+</div>
+<button class="bg-primary text-on-primary px-md py-sm rounded-lg font-label-sm scale-95 active:scale-90 transition-transform hover:opacity-90">
+                Book a Demo
+            </button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-xl pb-lg overflow-hidden">
+<div class="max-w-max-width mx-auto px-md grid grid-cols-1 lg:grid-cols-2 gap-lg items-center">
+<div class="z-10">
+<span class="text-label-sm font-label-sm text-tertiary uppercase tracking-widest mb-xs block">Technological Epicurean Experience</span>
+<h1 class="text-display-lg font-headline-lg text-on-surface mb-md">Bring Your Menu <br/><span class="text-primary">To Life.</span></h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl mb-lg">
+                        Convert your static paper menus into hyper-realistic 3D experiences. See how Live Dish - AI transforms the way guests interact with your cuisine.
+                    </p>
+<div class="flex gap-md">
+<button class="bg-primary-container text-on-primary-container px-lg py-md rounded-xl font-headline-md glow-saffron flex items-center gap-sm hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">play_circle</span>
+                            Watch Demo
+                        </button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute inset-0 bg-primary/5 rounded-[2rem] blur-3xl -z-10 group-hover:bg-primary/10 transition-colors"></div>
+<div class="glass-card p-base rounded-[2.5rem] overflow-hidden border border-outline/10 shadow-xl">
+<img alt="Restaurant Interface Illustration" class="w-full h-[450px] object-cover rounded-[2rem]" data-alt="A high-end restaurant scene where a chef meticulously plates a gourmet dish with saffron orange accents. The lighting is dramatic and moody, emphasizing the texture of the food and the professional kitchen environment. A digital shimmer overlay suggests an AR interface capturing the scene. The overall aesthetic is premium, technological, and sensory, reflecting the Live Dish brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGEDGYz__3goVOpWPW2CYuivXuhltodo1jowJD_Qa6P_c743mhv1BoJWaUqvRXtcPuEXP7mtiVfNzJKi4AVcWaD2WSzHLwIMj5Wc0jQ0a_PMd4Pfr_MH5LlYFsGsQweY1jUFB9OeHwgxocGKR8mKwmvcLZl-yMzvaCPTL9nHR-CStdS2ZXcA4nlov2MIUZK8gfZhspC5_XTnsbzRwAS-xQuuUo7wULtYQs1IRbI8xuZIESKspQ9pgp4DpXsgNUHNc-9POpaC67zc7k"/>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="w-xl h-xl bg-primary text-on-primary rounded-full flex items-center justify-center glow-saffron cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 32px;">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Steps -->
+<section class="py-xl bg-surface-container-low">
+<div class="max-w-max-width mx-auto px-md">
+<div class="text-center mb-xl">
+<h2 class="text-headline-lg font-headline-lg mb-sm">The 3-Step Transformation</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl mx-auto">Our proprietary AI pipeline handles the complexity so you can focus on the flavor.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Step 1 -->
+<div class="glass-card p-lg rounded-xl mesh-gradient-accent relative flex flex-col h-full hover:translate-y-[-8px] transition-transform duration-300">
+<div class="step-number text-[80px] font-bold absolute -top-8 -left-2 opacity-20">01</div>
+<div class="mb-md w-16 h-16 bg-primary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[32px]">photo_camera</span>
+</div>
+<h3 class="text-headline-md font-headline-md mb-sm">AI Dish Scanning</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-md flex-grow">
+                            Simply upload high-resolution photos of your signature dishes. Our AI analyzes the textures, ingredients, and plating to build a digital blueprint.
+                        </p>
+<div class="rounded-lg overflow-hidden h-48 border border-outline/5">
+<img alt="Scanning AI" class="w-full h-full object-cover" data-alt="A top-down view of several vibrant, high-end dishes on a dark rustic table. Smartphone UI overlays are shown scanning the food, with glowing saffron orange bounding boxes and data points indicating AI analysis. The lighting is bright and appetizing, highlighting the freshness of ingredients like salmon and greens. High-tech digital elements blend seamlessly with the organic food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYosDlNGG8-vNXYJnT32xxRn5nVOk9KS2XMEAUPNmq5iyzFcBMq9jHtIlsSNT6HP8mZISbdZnzp-LlO12jA2y0WA41fc0f8MKkErUy7Cjaa2q1dGvdrwL3wv5X_zq7Vgbd6ILyi5wwWH2BFKdaMkEp3IY8aWZ-x2rkVT49wsCTfVa5gYaZWlAKCLQfrhjHKpgUYRkCW6PPodlfMJtPpQpmSN0OPGz5hABiYdqYb2iFdQqqQ0i2656MTr7UxM5jOTr6-DYi_uJ92Pix"/>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="glass-card p-lg rounded-xl mesh-gradient-accent relative flex flex-col h-full hover:translate-y-[-8px] transition-transform duration-300">
+<div class="step-number text-[80px] font-bold absolute -top-8 -left-2 opacity-20">02</div>
+<div class="mb-md w-16 h-16 bg-tertiary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[32px]">view_in_ar</span>
+</div>
+<h3 class="text-headline-md font-headline-md mb-sm">AR Optimization</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-md flex-grow">
+                            Our "Technological Epicurean" engine renders ultra-low latency 3D models. We optimize lighting and materials to ensure every dish looks delicious in any AR environment.
+                        </p>
+<div class="rounded-lg overflow-hidden h-48 border border-outline/5 relative">
+<div class="absolute inset-0 bg-gradient-to-tr from-tertiary/10 to-transparent"></div>
+<img alt="AR Rendering" class="w-full h-full object-cover" data-alt="A close-up of a 3D digital mesh of a gourmet steak, showing the wireframe structure transitioning into a realistic, juicy texture. The background is a minimalist, tech-focused dark blue studio setting. Glowing cyan lines trace the contours of the plate. The mood is sophisticated and innovative, highlighting the precision of the AI-driven 3D modeling process." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOxGSA-rOgrlm6O96kBHbfzmQB2v0ZBB3l-09Y17jhQvXiKzJ7iGuqmXwyvKp6xzR94TxkXUqoyZpAx2fAdBGBWQtYPAevEq1AkS4d2pr2xLYJD9nCRpUdBnbqe79a7Qh2KdwRGsJ9ybIaLuKZL1171ZLouzo3Kh3uoCEamceKgkdU3lYOufYQN-0-sUhWlOa2HU1pgLo6fLnLAGkCLQeXHW_FtJ3L1F0JdgkIAz8EQnT8w_0WPvqPoh7qdf0zKh6i5PV82qhNo0Va"/>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="glass-card p-lg rounded-xl mesh-gradient-accent relative flex flex-col h-full hover:translate-y-[-8px] transition-transform duration-300">
+<div class="step-number text-[80px] font-bold absolute -top-8 -left-2 opacity-20">03</div>
+<div class="mb-md w-16 h-16 bg-primary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[32px]">qr_code_2</span>
+</div>
+<h3 class="text-headline-md font-headline-md mb-sm">Tableside Experience</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-md flex-grow">
+                            Guests scan a custom QR code on their table to see their food appear in 3D right in front of them. No app download required—just pure sensory delight.
+                        </p>
+<div class="rounded-lg overflow-hidden h-48 border border-outline/5">
+<img alt="User Experience" class="w-full h-full object-cover" data-alt="A modern restaurant dining table where a guest holds a smartphone over a minimalist QR code menu. On the phone screen, a hyper-realistic 3D dessert appears to be floating above the table in augmented reality. The background is softly blurred with warm, high-end restaurant lighting. Saffron orange highlights on the screen indicate interactive nutritional info and price tags." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9gFbL88p_PY6CXH39pnqt-Pip3ksyZDkTHfljA-Kzp89o1qmiwP95x8mKEKvJ5WOaF27IgPPSJeNewIX_kwuIwbwzqhVLP7Vwvf-JpuJtYRGbuOtRnZW1dbXdgGGnW7aoU2N04NDaWClo6hIy9PLGhZwmUq-ZApBiUREm_icbHWv0XHyRxWR7dYCN01BxdwZNVfxxbd_pbCA9TzP-_R78xm_HBWOJ8koJG76cMnKFtUdRu8va8GcH0WK5w_RO-JCCkuSgq6zm60MB"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA / Footer Teaser Section -->
+<section class="py-xl relative">
+<div class="max-w-4xl mx-auto px-md text-center">
+<div class="bg-inverse-surface text-inverse-on-surface p-xl rounded-[2.5rem] relative overflow-hidden">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary rounded-full blur-[100px] opacity-20"></div>
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-tertiary rounded-full blur-[100px] opacity-20"></div>
+<h2 class="text-headline-lg font-headline-lg mb-md relative z-10">Ready to digitize your kitchen?</h2>
+<p class="text-body-lg font-body-lg text-surface-variant/80 mb-lg relative z-10">Join over 500+ Michelin-star and boutique restaurants globally using Live Dish AI.</p>
+<div class="flex flex-col sm:flex-row gap-md justify-center relative z-10">
+<button class="bg-primary text-on-primary px-lg py-md rounded-xl font-headline-md hover:scale-105 transition-transform glow-saffron">
+                            Start Your Trial
+                        </button>
+<button class="bg-transparent border border-white/20 text-white px-lg py-md rounded-xl font-headline-md hover:bg-white/10 transition-colors backdrop-blur-sm">
+                            Talk to Sales
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl mt-xl bg-surface-container border-t border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-max-width mx-auto px-md">
+<div class="flex flex-col gap-sm">
+<div class="text-headline-md font-bold text-primary">Live Dish - AI</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">© 2024 Live Dish - AI. Technological Epicurean Experiences.</p>
+</div>
+<div class="flex flex-col gap-xs">
+<h4 class="font-bold text-on-surface mb-xs">Product</h4>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all duration-200 text-body-md" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all duration-200 text-body-md" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all duration-200 text-body-md" href="#">API Access</a>
+</div>
+<div class="flex flex-col gap-xs">
+<h4 class="font-bold text-on-surface mb-xs">Company</h4>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all duration-200 text-body-md" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all duration-200 text-body-md" href="#">Careers</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all duration-200 text-body-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all duration-200 text-body-md" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-bold text-on-surface mb-xs">Contact</h4>
+<p class="text-on-surface-variant text-body-md">Contact: concierge@livedish.ai</p>
+<button class="bg-primary/10 text-primary border border-primary/20 px-md py-sm rounded-lg font-label-sm w-fit hover:bg-primary/20 transition-colors">
+                    Book a Demo
+                </button>
+</div>
+</div>
+</footer>
+<script>
+        // Simple intersection observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(card);
+        });
+    </script>
+</body></html>
+
+<!-- Home - Live Dish - AI (Updated) -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Dish - AI | The Future of Dining</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Geist:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdea5",
+                    "primary-container": "#da3609",
+                    "inverse-on-surface": "#f3f1e9",
+                    "surface-tint": "#b52700",
+                    "background": "#fcf9f1",
+                    "outline-variant": "#e5beb5",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#fc708a",
+                    "surface-container-high": "#eae8e0",
+                    "on-surface-variant": "#5c4039",
+                    "surface-variant": "#e4e2db",
+                    "primary": "#b02600",
+                    "surface-bright": "#fcf9f1",
+                    "on-background": "#1b1c17",
+                    "on-tertiary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#fbbc2b",
+                    "on-surface": "#1b1c17",
+                    "surface-container": "#f0eee6",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#785600",
+                    "primary-fixed": "#ffdad2",
+                    "on-primary-fixed-variant": "#8a1c00",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#ffb4a2",
+                    "tertiary-container": "#976d00",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#30312c",
+                    "secondary": "#aa314d",
+                    "surface-dim": "#dcdad2",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f6f4eb",
+                    "on-primary-fixed": "#3d0700",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#fffbff",
+                    "outline": "#906f68",
+                    "surface-container-highest": "#e4e2db",
+                    "surface": "#fcf9f1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "64px",
+                    "container-max": "1280px",
+                    "lg": "40px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "label-sm": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-lg": ["Sora"],
+                    "headline-lg-mobile": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "body-md": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "130%", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "100%", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "120%", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "160%", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "120%", "fontWeight": "700"}],
+                    "display-lg": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "160%", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .mesh-gradient {
+            background-color: #fcf9f1;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(181, 39, 0, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(251, 188, 43, 0.15) 0px, transparent 50%);
+        }
+
+        .ar-glow {
+            box-shadow: 0 0 30px 0px rgba(251, 188, 43, 0.25);
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .light-leak::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(144, 111, 104, 0.3), transparent);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="w-full sticky top-0 z-50 bg-surface/10 backdrop-blur-md border-b border-outline-variant/20 shadow-sm backdrop-saturate-150">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-container-max mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-primary tracking-tight">
+                Live Dish - AI
+            </div>
+<nav class="hidden md:flex items-center space-x-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">How it Works</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">About</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="bg-primary text-on-primary px-md py-sm rounded-lg font-headline-md text-[14px] scale-95 active:scale-90 transition-transform hover:shadow-lg hover:shadow-primary/20">
+                    Book a Demo
+                </button>
+<button class="md:hidden text-on-surface p-xs">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center overflow-hidden mesh-gradient">
+<div class="max-w-container-max mx-auto px-md grid grid-cols-1 lg:grid-cols-12 gap-xl items-center relative z-10">
+<div class="lg:col-span-6 space-y-md py-xl">
+<div class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed border border-tertiary/20">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm">TRANSFORMING DINING</span>
+</div>
+<h1 class="font-display-lg text-[48px] lg:text-[72px] leading-[1.1] text-on-surface font-extrabold tracking-tight">
+                        The Future of <span class="text-primary italic">Dining</span> is Visible.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Revolutionize your restaurant experience with AI-powered AR menus that drive <span class="font-bold text-primary">30% more upsells</span>. Give your guests a taste of the future before the first bite.
+                    </p>
+<div class="flex flex-wrap gap-md pt-base">
+<button class="bg-primary text-on-primary px-xl py-md rounded-xl font-headline-md text-body-lg shadow-xl shadow-primary/30 flex items-center gap-sm hover:translate-y-[-2px] transition-all">
+                            Book a Demo
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="glass-panel text-on-surface px-xl py-md rounded-xl font-headline-md text-body-lg border border-outline-variant/30 flex items-center gap-sm hover:bg-white/50 transition-all">
+                            See How it Works
+                        </button>
+</div>
+</div>
+<!-- AR Visual Component -->
+<div class="lg:col-span-6 relative h-[500px] lg:h-[700px] flex items-center justify-center">
+<!-- Base Image -->
+<div class="relative w-full aspect-square max-w-[550px] rounded-full overflow-hidden border-8 border-white/20 shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A macro shot of a perfectly seared premium ribeye steak on a designer ceramic plate, garnished with rosemary and sea salt. The lighting is dramatic and warm, emphasizing the texture of the meat and the glossy finish of the jus. The overall aesthetic is high-end culinary photography with deep contrasts and vibrant warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_UJCgBV2X4VBQgxZw8Z_c591cqG4Krec4UVIkFbWUjCOhhBC-tvoJRvHbdQhVZ-g8P78SH_ybVe7u_pBnS0eJpnAlKzLgRyrsNprevM3D1jaU6U0peaDP-ZJLz1h3IZbGi4Ttn1vyYJ5J8bo6jZPCexh4ADKHDnKjyo-dITQLMYvFombvfGIShx93ptlHPr5jIxAihG0FDhSHe_NpaRQEiyKWHOH9AJY-7J2k92Wr7ust1-ICw_5JcwqflWfl7AK_vudOxhZSz7_u"/>
+</div>
+<!-- Holographic Overlay -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="relative w-[320px] h-[640px] bg-white/10 backdrop-blur-md rounded-[40px] border border-white/30 shadow-2xl floating overflow-hidden rotate-[-5deg] lg:rotate-[-12deg] ar-glow">
+<!-- Device Interface -->
+<div class="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-6 bg-black rounded-full"></div>
+<div class="p-md pt-xl space-y-md">
+<div class="bg-tertiary-fixed/40 p-sm rounded-xl border border-tertiary/20">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed">CALORIES</span>
+<span class="font-headline-md text-headline-md text-primary">840</span>
+</div>
+<div class="w-full bg-white/30 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary w-[70%] h-full"></div>
+</div>
+</div>
+<div class="glass-panel p-sm rounded-xl space-y-sm">
+<h3 class="font-headline-md text-[16px] text-on-surface">Ingredients</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-primary-container/10 text-primary px-xs py-1 rounded-md text-[10px] font-bold">WAGYU BEEF</span>
+<span class="bg-primary-container/10 text-primary px-xs py-1 rounded-md text-[10px] font-bold">SEA SALT</span>
+<span class="bg-primary-container/10 text-primary px-xs py-1 rounded-md text-[10px] font-bold">TRUFFLE BUTTER</span>
+</div>
+</div>
+<div class="glass-panel p-sm rounded-xl">
+<div class="text-tertiary font-bold text-label-sm mb-xs uppercase">Wine Pairing</div>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">wine_bar</span>
+</div>
+<div>
+<div class="text-[12px] font-bold">Cabernet Sauvignon</div>
+<div class="text-[10px] text-on-surface-variant">Napa Valley, 2018</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AR Hotspot in Phone -->
+<div class="absolute bottom-1/3 right-10 w-8 h-8 bg-tertiary-fixed-dim/60 rounded-full flex items-center justify-center animate-pulse">
+<div class="w-4 h-4 bg-tertiary-fixed-dim rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trusted By Section -->
+<section class="py-xl bg-surface-container-low relative">
+<div class="max-w-container-max mx-auto px-md">
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant mb-lg tracking-[0.2em] uppercase">Trusted by Global Michelin Stars</p>
+<div class="flex flex-wrap justify-center items-center gap-xl opacity-60 grayscale hover:grayscale-0 transition-all">
+<div class="flex items-center gap-xs font-headline-md text-headline-md text-on-surface">
+<span class="material-symbols-outlined text-primary">restaurant</span> LUXE GOURMET
+                    </div>
+<div class="flex items-center gap-xs font-headline-md text-headline-md text-on-surface">
+<span class="material-symbols-outlined text-primary">dining</span> BISTRO AI
+                    </div>
+<div class="flex items-center gap-xs font-headline-md text-headline-md text-on-surface">
+<span class="material-symbols-outlined text-primary">local_bar</span> CRYSTAL LOUNGE
+                    </div>
+<div class="flex items-center gap-xs font-headline-md text-headline-md text-on-surface">
+<span class="material-symbols-outlined text-primary">skillet</span> THE OAK ROOM
+                    </div>
+</div>
+</div>
+</section>
+<!-- Our Impact Stats -->
+<section class="py-xl relative">
+<div class="max-w-container-max mx-auto px-md">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest p-xl rounded-[32px] text-center border border-outline-variant/30 shadow-sm">
+<div class="text-[48px] font-display-lg text-primary mb-xs font-bold">10k+</div>
+<p class="text-on-surface-variant font-body-lg">Dishes Scanned Daily</p>
+</div>
+<div class="bg-surface-container-lowest p-xl rounded-[32px] text-center border border-outline-variant/30 shadow-sm">
+<div class="text-[48px] font-display-lg text-primary mb-xs font-bold">500+</div>
+<p class="text-on-surface-variant font-body-lg">Partner Restaurants</p>
+</div>
+<div class="bg-tertiary-fixed p-xl rounded-[32px] text-center border border-tertiary/20 shadow-sm">
+<div class="text-[48px] font-display-lg text-on-tertiary-fixed mb-xs font-bold">30%</div>
+<p class="text-on-tertiary-fixed/80 font-body-lg">Average Upsell Growth</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Features -->
+<section class="py-xl max-w-container-max mx-auto px-md">
+<h2 class="font-headline-lg text-headline-lg text-center mb-xl text-on-surface">Supercharge Your Menu</h2>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter h-auto md:h-[600px]">
+<div class="md:col-span-8 bg-surface-container-highest rounded-[32px] overflow-hidden group relative p-lg flex flex-col justify-end min-h-[300px]">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A bustling high-end restaurant kitchen where chefs are plating dishes, viewed through a digital interface layer. The interface shows semi-transparent analytics charts and data points floating in the air. The mood is energetic and technological, with a cool blue and saffron color palette reflecting the brand's epicurean tech identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO5Mpzqp0OUST3YPfmi9orUhikVvuwl0BGqDIb7MhfMvtUw7aL1CMbmElWQ9R8ZsOKohRBs_2s2aC8IyefPHyo_iILZ5qF0NiKzyf2DKq1ATirLcDB12qoAqJeKpps4hXJgZRsbCbm5e6H5lcWlc6iBTvPuq2BNhy7LGzLV8pqq5W1K3WtRSRekZ9QaAIs28cBwHqePpD1pOmi_vacAbbuovoWvL9fHrqATx7oj0gE9SAosOWU717UTDogYv_B0b0nZofPK3sEqigY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface via-on-surface/20 to-transparent"></div>
+<div class="relative z-10 text-white">
+<h3 class="text-headline-md font-headline-md mb-sm text-white">Real-time Analytics</h3>
+<p class="text-body-lg opacity-80 max-w-md">Track which dishes get the most attention and optimize your kitchen inventory in real-time.</p>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container p-lg rounded-[32px] border border-outline-variant/30 flex flex-col justify-center items-center text-center">
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-md">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">3d_rotation</span>
+</div>
+<h3 class="text-headline-md font-headline-md mb-sm">3D Visualization</h3>
+<p class="text-on-surface-variant">Let guests see every detail, from the sear on the steak to the texture of the sauce.</p>
+</div>
+<div class="md:col-span-4 bg-surface-container p-lg rounded-[32px] border border-outline-variant/30 flex flex-col justify-center items-center text-center">
+<div class="w-16 h-16 bg-tertiary-fixed/50 rounded-full flex items-center justify-center text-tertiary mb-md">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">nutrition</span>
+</div>
+<h3 class="text-headline-md font-headline-md mb-sm">Smart Nutrition</h3>
+<p class="text-on-surface-variant">Automatic dietary filtering and macro breakdown for health-conscious diners.</p>
+</div>
+<div class="md:col-span-8 bg-surface-container-high rounded-[32px] p-lg overflow-hidden relative min-h-[250px]">
+<div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none"></div>
+<div class="relative z-10 max-w-md h-full flex flex-col justify-center">
+<h3 class="text-headline-md font-headline-md mb-sm">Zero Integration Required</h3>
+<p class="text-on-surface-variant">Works instantly on any modern smartphone browser. No app download, no friction, just magic.</p>
+</div>
+<!-- AR UI Elements Decoration -->
+<div class="absolute -right-10 -bottom-10 w-48 h-48 bg-tertiary-fixed/20 rounded-full border border-tertiary/10 rotate-12"></div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-xl relative overflow-hidden">
+<div class="max-w-[1000px] mx-auto px-md text-center">
+<div class="p-xl rounded-[48px] bg-inverse-surface text-inverse-on-surface relative overflow-hidden shadow-2xl">
+<!-- Background Glow -->
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary/20 blur-[100px] rounded-full"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-tertiary/20 blur-[100px] rounded-full"></div>
+<div class="relative z-10">
+<h2 class="font-headline-lg text-headline-lg mb-md text-inverse-on-surface">Ready to serve the future?</h2>
+<p class="text-body-lg opacity-80 mb-xl max-w-xl mx-auto">Join the world's most innovative restaurants and start your 30-day trial today. See the difference AI makes in every order.</p>
+<button class="bg-primary text-on-primary px-xl py-lg rounded-full font-headline-md text-headline-md shadow-2xl shadow-primary/40 hover:scale-105 transition-transform">
+                            Book Your Free Demo
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low w-full py-xl border-t border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto px-md">
+<div class="space-y-md">
+<div class="text-headline-md font-headline-md text-primary">Live Dish - AI</div>
+<p class="text-on-surface-variant font-body-md max-w-xs">
+                    © 2024 Live Dish - AI. Technological Epicurean Experiences.
+                </p>
+</div>
+<div class="space-y-sm">
+<h4 class="font-headline-md text-[18px] text-on-surface">Platform</h4>
+<ul class="space-y-xs">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors inline-block" href="#">How it Works</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors inline-block" href="#">Pricing</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors inline-block" href="#">Success Stories</a></li>
+</ul>
+</div>
+<div class="space-y-sm">
+<h4 class="font-headline-md text-[18px] text-on-surface">Company</h4>
+<ul class="space-y-xs">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors inline-block" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors inline-block" href="#">Contact</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors inline-block" href="#">Careers</a></li>
+</ul>
+</div>
+<div class="space-y-sm">
+<h4 class="font-headline-md text-[18px] text-on-surface">Legal</h4>
+<ul class="space-y-xs">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors inline-block" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors inline-block" href="#">Terms of Service</a></li>
+</ul>
+<div class="flex gap-sm pt-base">
+<a class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">language</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple parallax and hover effect logic
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.ar-glow');
+            if (glow) {
+                const x = (window.innerWidth / 2 - e.pageX) / 60;
+                const y = (window.innerHeight / 2 - e.pageY) / 60;
+                glow.style.transform = `rotateY(${x}deg) rotateX(${y}deg) translateY(-10px)`;
+            }
+        });
+
+        // Sticky nav transition
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md', 'bg-surface/80');
+            } else {
+                header.classList.remove('shadow-md', 'bg-surface/80');
+            }
+        });
+    </script>
+</body></html>
+
+<!-- Pricing - Live Dish - AI (Updated) -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing | Live Dish - AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary-fixed": "#ffdea5",
+                "primary-container": "#da3609",
+                "inverse-on-surface": "#f3f1e9",
+                "surface-tint": "#b52700",
+                "background": "#fcf9f1",
+                "outline-variant": "#e5beb5",
+                "on-error": "#ffffff",
+                "secondary-container": "#fc708a",
+                "surface-container-high": "#eae8e0",
+                "on-surface-variant": "#5c4039",
+                "surface-variant": "#e4e2db",
+                "primary": "#b02600",
+                "surface-bright": "#fcf9f1",
+                "on-background": "#1b1c17",
+                "on-surface": "#1b1c17",
+                "on-tertiary-container": "#fffbff",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed-dim": "#fbbc2b",
+                "on-secondary-fixed": "#400012",
+                "on-tertiary-fixed": "#261900",
+                "surface-container": "#f0eee6",
+                "on-secondary": "#ffffff",
+                "tertiary": "#785600",
+                "on-secondary-fixed-variant": "#891736",
+                "primary-fixed": "#ffdad2",
+                "on-primary-fixed-variant": "#8a1c00",
+                "surface-container-lowest": "#ffffff",
+                "inverse-primary": "#ffb4a2",
+                "tertiary-container": "#976d00",
+                "error": "#ba1a1a",
+                "on-error-container": "#93000a",
+                "secondary-fixed-dim": "#ffb2bc",
+                "inverse-surface": "#30312c",
+                "secondary": "#aa314d",
+                "surface-dim": "#dcdad2",
+                "on-primary": "#ffffff",
+                "surface-container-low": "#f6f4eb",
+                "on-primary-fixed": "#3d0700",
+                "error-container": "#ffdad6",
+                "on-primary-container": "#fffbff",
+                "outline": "#906f68",
+                "surface-container-highest": "#e4e2db",
+                "on-tertiary-fixed-variant": "#5d4200",
+                "surface": "#fcf9f1",
+                // Specific palette from prompt
+                "brand-orange": "#E43D12",
+                "brand-gold": "#EFB11D",
+                "brand-cream": "#EBE9E1"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-desktop": "64px",
+                "unit": "8px",
+                "gutter": "24px",
+                "margin-mobile": "20px",
+                "max-width": "1440px",
+                "xl": "64px",
+                "lg": "40px",
+                "md": "24px",
+                "base": "8px",
+                "sm": "12px",
+                "xs": "4px"
+            },
+            "fontFamily": {
+                "body-lg": ["Sora"],
+                "label-sm": ["Sora"],
+                "body-md": ["Sora"],
+                "headline-md": ["Sora"],
+                "display-xl": ["Sora"],
+                "headline-lg-mobile": ["Sora"],
+                "headline-lg": ["Sora"]
+            },
+            "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "160%", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "100%", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "160%", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "130%", "fontWeight": "600"}],
+                "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "120%", "fontWeight": "700"}],
+                "headline-lg": ["48px", {"lineHeight": "120%", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(228, 61, 18, 0.1);
+        }
+        .mesh-accent {
+            background: radial-gradient(circle at top right, rgba(239, 177, 29, 0.1), transparent 70%);
+        }
+        .glow-button {
+            box-shadow: 0 4px 14px 0 rgba(228, 61, 18, 0.39);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 6px 20px rgba(228, 61, 18, 0.5);
+            transform: translateY(-2px);
+        }
+        .light-leak-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(228, 61, 18, 0.2), transparent);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .faq-content { transition: all 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-brand-cream text-on-background font-body-md selection:bg-brand-orange/30">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-white/60 backdrop-blur-md border-b border-brand-orange/10 shadow-sm">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-max-width mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-brand-orange tracking-tight">
+                Live Dish - AI
+            </div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface hover:text-brand-orange transition-colors text-body-md font-body-md" href="#">How it Works</a>
+<a class="text-on-surface hover:text-brand-orange transition-colors text-body-md font-body-md" href="#">Features</a>
+<a class="text-brand-orange border-b-2 border-brand-orange pb-1 text-body-md font-body-md" href="#">Pricing</a>
+<a class="text-on-surface hover:text-brand-orange transition-colors text-body-md font-body-md" href="#">About</a>
+</div>
+<button class="bg-brand-orange text-white px-md py-xs rounded-full font-label-sm text-label-sm glow-button transition-transform active:scale-95">
+                Book a Demo
+            </button>
+</div>
+</nav>
+<main class="relative overflow-hidden">
+<!-- Background Hero Mesh -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] -z-10 opacity-30">
+<div class="absolute inset-0" style="background: radial-gradient(circle at 50% -20%, #EFB11D 0%, transparent 60%), radial-gradient(circle at 80% 20%, #E43D12 0%, transparent 40%);"></div>
+</div>
+<!-- Pricing Header -->
+<section class="max-w-max-width mx-auto px-md pt-xl pb-lg text-center">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-base tracking-tight lg:text-[64px]">
+                Experience Culinary <span class="text-brand-orange">Precision</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[600px] mx-auto">
+                Select the perfect plan to transform your menu into an immersive digital journey that delights and converts guests.
+            </p>
+</section>
+<!-- Pricing Cards -->
+<section class="max-w-max-width mx-auto px-md grid grid-cols-1 md:grid-cols-3 gap-gutter items-stretch mb-xl">
+<!-- Bistro Plan -->
+<div class="glass-card mesh-accent rounded-xl p-lg flex flex-col hover:border-brand-orange/40 transition-all duration-500">
+<div class="mb-lg">
+<span class="font-label-sm text-label-sm text-brand-orange uppercase tracking-widest">Small Scale</span>
+<h3 class="font-headline-md text-headline-md mt-xs">Bistro</h3>
+</div>
+<div class="mb-lg">
+<span class="font-headline-lg text-headline-lg">$99</span>
+<span class="text-on-surface-variant font-body-md">/mo</span>
+</div>
+<div class="flex-grow space-y-md mb-xl">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Up to 20 dishes</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Basic Analytics</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Standard QR Generation</span>
+</div>
+<div class="flex items-center gap-base text-on-surface/40">
+<span class="material-symbols-outlined" data-icon="block">block</span>
+<span class="font-body-md">3D AR Experience</span>
+</div>
+</div>
+<button class="w-full py-base border-2 border-brand-orange text-brand-orange rounded-lg font-label-sm hover:bg-brand-orange hover:text-white transition-all">
+                    Start Bistro
+                </button>
+</div>
+<!-- Epicurean Plan (Most Popular) -->
+<div class="glass-card mesh-accent rounded-xl p-lg flex flex-col border-brand-orange/50 shadow-2xl relative scale-105 z-10 overflow-hidden ring-2 ring-brand-orange/20">
+<div class="absolute top-0 right-0 bg-brand-orange text-white px-md py-1 rounded-bl-xl font-label-sm text-[10px] uppercase tracking-tighter">
+                    Most Popular
+                </div>
+<div class="mb-lg">
+<span class="font-label-sm text-label-sm text-brand-gold uppercase tracking-widest">Premium Scale</span>
+<h3 class="font-headline-md text-headline-md mt-xs">Epicurean</h3>
+</div>
+<div class="mb-lg">
+<span class="font-headline-lg text-headline-lg">$249</span>
+<span class="text-on-surface-variant font-body-md">/mo</span>
+</div>
+<div class="flex-grow space-y-md mb-xl">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md font-bold">Unlimited Dishes</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md font-bold">3D AR Visualization</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Full Culinary Analytics</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Priority 24/7 Support</span>
+</div>
+</div>
+<button class="w-full py-md bg-brand-orange text-white rounded-lg font-headline-md text-body-md glow-button">
+                    Elevate My Menu
+                </button>
+</div>
+<!-- Enterprise Plan -->
+<div class="glass-card mesh-accent rounded-xl p-lg flex flex-col hover:border-brand-orange/40 transition-all duration-500">
+<div class="mb-lg">
+<span class="font-label-sm text-label-sm text-brand-gold uppercase tracking-widest">Group Scale</span>
+<h3 class="font-headline-md text-headline-md mt-xs">Enterprise</h3>
+</div>
+<div class="mb-lg">
+<span class="font-headline-lg text-headline-lg">Custom</span>
+<span class="text-on-surface-variant font-body-md">pricing</span>
+</div>
+<div class="flex-grow space-y-md mb-xl">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="corporate_fare">corporate_fare</span>
+<span class="font-body-md">Franchise management</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="api">api</span>
+<span class="font-body-md">Full API Access</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="branding_watermark">branding_watermark</span>
+<span class="font-body-md">White-label solutions</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-brand-orange" data-icon="shield">shield</span>
+<span class="font-body-md">Custom Security SLAs</span>
+</div>
+</div>
+<button class="w-full py-base bg-on-surface text-white rounded-lg font-label-sm hover:bg-brand-orange transition-all">
+                    Contact Sales
+                </button>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="max-w-max-width mx-auto px-md py-xl">
+<div class="text-center mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-base">Curated Questions</h2>
+<p class="text-on-surface-variant font-body-md">Everything you need to know about the AR dining revolution.</p>
+</div>
+<div class="max-w-[800px] mx-auto space-y-base">
+<div class="glass-card rounded-lg p-md cursor-pointer group transition-all" onclick="toggleFaq(this)">
+<div class="flex justify-between items-center">
+<h4 class="font-headline-md text-body-lg text-on-surface">Do guests need to download an app?</h4>
+<span class="material-symbols-outlined group-[.active]:rotate-180 transition-transform text-brand-orange" data-icon="expand_more">expand_more</span>
+</div>
+<div class="faq-content hidden pt-md text-on-surface-variant font-body-md">
+                        No. Live Dish - AI works entirely within mobile browsers via high-performance WebGL. Guests simply scan a QR code and the 3D experience launches instantly.
+                    </div>
+</div>
+<div class="light-leak-divider"></div>
+<div class="glass-card rounded-lg p-md cursor-pointer group transition-all" onclick="toggleFaq(this)">
+<div class="flex justify-between items-center">
+<h4 class="font-headline-md text-body-lg text-on-surface">How long does scanning a dish take?</h4>
+<span class="material-symbols-outlined group-[.active]:rotate-180 transition-transform text-brand-orange" data-icon="expand_more">expand_more</span>
+</div>
+<div class="faq-content hidden pt-md text-on-surface-variant font-body-md">
+                        Our proprietary AI photogrammetry takes approximately 2 minutes per dish. You only need to scan a dish once; our system handles the lighting and optimization for 3D viewing.
+                    </div>
+</div>
+<div class="light-leak-divider"></div>
+<div class="glass-card rounded-lg p-md cursor-pointer group transition-all" onclick="toggleFaq(this)">
+<div class="flex justify-between items-center">
+<h4 class="font-headline-md text-body-lg text-on-surface">Is there a limit on scans?</h4>
+<span class="material-symbols-outlined group-[.active]:rotate-180 transition-transform text-brand-orange" data-icon="expand_more">expand_more</span>
+</div>
+<div class="faq-content hidden pt-md text-on-surface-variant font-body-md">
+                        None of our plans limit how many times your guests can scan and view your menu. We focus on dish count, not guest traffic.
+                    </div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-max-width mx-auto px-md py-xl mb-xl">
+<div class="bg-on-surface rounded-[32px] p-xl flex flex-col md:flex-row items-center justify-between gap-lg relative overflow-hidden border border-brand-orange/20">
+<div class="z-10">
+<h2 class="font-headline-lg text-headline-lg text-white mb-base">Ready to whet their appetite?</h2>
+<p class="text-white/70 font-body-md max-w-[500px]">Join over 500 Michelin-star and boutique restaurants globally in defining the next era of epicurean service.</p>
+</div>
+<div class="z-10 flex gap-md">
+<button class="bg-brand-orange text-white px-lg py-base rounded-full font-headline-md text-body-md glow-button">Book a Demo</button>
+</div>
+<!-- Abstract Pattern Background -->
+<div class="absolute inset-0 opacity-5 pointer-events-none">
+<div class="w-full h-full" style="background-image: radial-gradient(#E43D12 1px, transparent 1px); background-size: 32px 32px;"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high w-full py-xl mt-xl border-t border-brand-orange/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-max-width mx-auto px-md">
+<div class="flex flex-col gap-base">
+<div class="text-headline-md font-headline-md text-brand-orange font-bold">Live Dish - AI</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-sm">© 2024 Live Dish - AI. Technological Epicurean Experiences.</p>
+</div>
+<div class="flex flex-col gap-sm">
+<h5 class="text-on-surface font-bold text-label-sm mb-xs uppercase tracking-widest">Product</h5>
+<a class="text-on-surface-variant hover:text-brand-orange transition-transform duration-200 hover:translate-x-1 text-label-sm" href="#">Features</a>
+<a class="text-brand-orange font-bold text-label-sm" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-brand-orange transition-transform duration-200 hover:translate-x-1 text-label-sm" href="#">AR Technology</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h5 class="text-on-surface font-bold text-label-sm mb-xs uppercase tracking-widest">Company</h5>
+<a class="text-on-surface-variant hover:text-brand-orange transition-transform duration-200 hover:translate-x-1 text-label-sm" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-brand-orange transition-transform duration-200 hover:translate-x-1 text-label-sm" href="#">Contact</a>
+<a class="text-on-surface-variant hover:text-brand-orange transition-transform duration-200 hover:translate-x-1 text-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-brand-orange transition-transform duration-200 hover:translate-x-1 text-label-sm" href="#">Terms</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h5 class="text-on-surface font-bold text-label-sm mb-xs uppercase tracking-widest">Experience</h5>
+<div class="aspect-square w-full rounded-xl overflow-hidden border border-brand-orange/20 shadow-lg">
+<img alt="Gastronomic scanning interface" class="w-full h-full object-cover opacity-90 hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbU4Jgf6VmlLkWsLomqmdx-6O4E2PIgh6O8hXXxS5I4t-dJa1oO5E6wxC0fdyg1LPaq2xqRRrIEQJvQ4ThvyA5Wb1vP8dzPj6yVmickZNC57gK8LxIfDGnAPzof128cZ4wVxu248pt3RM-PAFVgMxcnwwC7dutDiWKhbtNE0D8WuSk05ges8U9GUXSSKVG7cOVevt1BCbnPJovk6xewin_2kH1p7zS2dqFtfF3Iga_Z6uOSc7KLLPWVfxXHDXxUa165h-etrXkBBtZ"/>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        function toggleFaq(element) {
+            const content = element.querySelector('.faq-content');
+            const isActive = element.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.glass-card').forEach(c => c.classList.remove('active'));
+            
+            if (!isActive) {
+                content.classList.remove('hidden');
+                element.classList.add('active');
+            }
+        }
+
+        // Simple parallax for mesh background
+        window.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.005;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.005;
+            const heroMesh = document.querySelector('main > div:first-child');
+            if(heroMesh) {
+                heroMesh.style.transform = `translateX(calc(-50% + ${moveX}px)) translateY(${moveY}px)`;
+            }
+        });
+    </script>
+</body></html>
